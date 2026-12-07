@@ -120,6 +120,11 @@ input:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cyan)}
 .starf button.on{background:var(--gold);border-color:var(--gold);color:#2a1600}.starf button.on b{color:#2a1600}
 .flag small{font-size:11px;font-weight:800;color:var(--gold);opacity:.75}
 .flag.on small{opacity:1}
+.slot{margin-bottom:12px}
+.slot .sh{display:flex;align-items:center;gap:10px;margin:0 4px 8px}
+.slot .se{flex:none;width:36px;height:36px;border-radius:999px;background:#ffffff14;display:grid;place-items:center;font-size:18px}
+.slot .tx{flex:1;line-height:1.2}.slot .tx b{display:block;font-size:16px}.slot .tx small{color:var(--mute);font-size:13px}
+.slot .rr{flex:none;width:44px;height:44px;border-radius:999px;background:#ffffff10;font-size:18px}
 .empty{color:var(--mute);text-align:center;padding:26px 10px;font-size:15px}
 .catp{display:flex;align-items:center;gap:10px;margin:6px 0 12px;color:var(--mute);font-size:14px}
 .catp .mini{flex:1;margin:0}
@@ -430,6 +435,8 @@ function missionRow(m){
 }
 
 let picks=null;
+const SLOTS=[['e','☕','Heute easy','1 Stern · geht nebenbei',[1]],['m','📅','Diese Woche','2–3 Sterne · etwas Zeit einplanen',[2,3]],['b','🔥','Großes Ziel','4–5 Sterne · Planung, Reise oder Übung',[4,5]]];
+function pickSlot(open,st,not){const l=open.filter(m=>st.includes(starsOf(m.xp))&&m.id!==not);return l.length?l[Math.floor(Math.random()*l.length)].id:null}
 function render(){
   const T=totals();hero(T);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
@@ -437,8 +444,8 @@ function render(){
   if(tab==='home'){
     const pct=Math.round(100*(T.md+T.cd+T.vd)/(T.mt+T.ct+T.vt)*10)/10;
     const open=T.ms.filter(m=>!S.done[m.id]);
-    if(!picks||picks.some(id=>S.done[id]))picks=shuffle(open).slice(0,3).map(m=>m.id);
-    const pm=picks.map(id=>T.ms.find(m=>m.id===id)).filter(Boolean);
+    if(!picks)picks={};
+    for(const [k,,,,st] of SLOTS)if(!picks[k]||S.done[picks[k]]||!open.some(m=>m.id===picks[k]))picks[k]=pickSlot(open,st);
     const feed=[];
     for(const m of T.ms)if(S.done[m.id])feed.push({ts:S.done[m.id].ts,e:catOf(m.cat).e,t:m.t,s:'Mission · '+fmtD(S.done[m.id].d),xp:m.xp});
     for(const c in S.countries)feed.push({ts:S.countries[c].ts,e:flag(c),t:cName(c),s:'Land besucht · '+fmtD(S.countries[c].d),xp:cxp(c)});
@@ -454,11 +461,12 @@ function render(){
       </div>
       <div class="catp" style="margin-top:14px"><span>Spielfortschritt</span><div class="mini"><i style="width:${pct}%;background:var(--sun)"></i></div><b style="color:#fff">${String(pct).replace('.',',')} %</b></div>
       <h2 class="h2 disp">Nächste <em>Missionen</em></h2>
-      <div class="card">${pm.length?pm.map(missionRow).join(''):'<div class="empty">Alles erledigt – Respekt! Leg unter Missionen einfach neue an, das Spiel geht weiter.</div>'}</div>
+      ${SLOTS.map(([k,e,t,s,st])=>{const m=T.ms.find(x=>x.id===picks[k]);return `<div class="slot"><div class="sh"><span class="se">${e}</span><span class="tx"><b>${t}</b><small>${s}</small></span><button class="rr" data-rr="${k}" aria-label="Andere Mission">🎲</button></div><div class="card">${m?missionRow(m):`<div class="empty" style="padding:16px">Hier ist alles erledigt. Leg neue Missionen an!</div>`}</div></div>`}).join('')}
       <button class="addbtn" id="reroll">🎲 Neue Vorschläge</button>
       <h2 class="h2 disp">Letzte <em>Erfolge</em></h2>
       <div class="card feed">${feed.length?feed.slice(0,8).map(f=>`<div class="row"><span class="ic">${f.e}</span><span class="tx"><span class="t">${esc(f.t)}</span><span class="s">${esc(f.s)}</span></span><span class="xp">+${nf(f.xp)}</span></div>`).join(''):'<div class="empty">Noch nichts erledigt. Tipp auf eine Mission und hol dir deine ersten XP.</div>'}</div>`;
-    $('reroll').onclick=()=>{picks=shuffle(open).slice(0,3).map(m=>m.id);render()};
+    $('reroll').onclick=()=>{for(const [k,,,,st] of SLOTS)picks[k]=pickSlot(open,st,picks[k])||picks[k];render()};
+    v.querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>{const sl=SLOTS.find(s=>s[0]===b.dataset.rr);picks[sl[0]]=pickSlot(open,sl[4],picks[sl[0]])||picks[sl[0]];render()});
   }
   if(tab==='missions'){
     let list=T.ms.filter(m=>mCat==='all'||m.cat===mCat);
