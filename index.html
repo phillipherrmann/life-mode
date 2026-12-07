@@ -24,7 +24,7 @@
 :root{--bg:#120a24;--bg2:#1c1036;--card:#231544;--line:#ffffff17;--ink:#fff;--mute:#b9a9d9;--pink:#ff2e88;--orange:#ffa53a;--cyan:#22e3ff;--gold:#ffd23f;--sun:linear-gradient(100deg,#ff2e88,#ff6a4d 55%,#ffa53a);color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 input,textarea{font:inherit;font-size:16px;color:var(--ink)}
 input:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cyan)}
@@ -41,7 +41,7 @@ input:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cyan)}
 .sun{position:absolute;left:50%;top:118px;width:230px;height:230px;margin-left:-115px;border-radius:50%;background:linear-gradient(180deg,#ffe27a,#ff8a3d 55%,#ff2e88);opacity:.9;-webkit-mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 18px);mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 18px)}
 .palms{position:absolute;left:0;right:0;bottom:40px;height:150px;pointer-events:none}
 .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:34px;line-height:1;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a0f4d)}
+.logo{font-size:34px;line-height:1.1;padding:0 .14em 0 0;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a0f4d)}
 .logo small{display:block;font-size:12px;color:#ffd9ee;-webkit-text-fill-color:#ffd9ee;letter-spacing:.2em;font-style:normal;font-family:-apple-system,system-ui;font-weight:700;margin-top:4px}
 .gear{width:44px;height:44px;border-radius:999px;background:#ffffff22;display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .gear svg{width:22px;height:22px}
@@ -54,7 +54,7 @@ input:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cyan)}
     <path d="M0 150 L0 132 L40 128 L60 120 L70 126 L110 124 L130 112 L150 118 L190 116 L200 104 L214 104 L222 116 L260 118 L280 110 L300 122 L340 126 L400 124 L400 150Z" fill="#1a0a2e"/>
   </svg>
   <div class="wrap top">
-    <div class="logo disp">Life Mode<small>DEIN LEBEN · 100 %</small></div>
+    <div class="logo disp">Life Mode</div>
     <button class="gear" id="gearBtn" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
   </div>
   <div id="hero"></div>
@@ -114,7 +114,7 @@ input:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cyan)}
 .catp{display:flex;align-items:center;gap:10px;margin:6px 0 12px;color:var(--mute);font-size:14px}
 .catp .mini{flex:1;margin:0}
 .flag{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 10px;border-radius:999px;background:#ffffff0f;border:1px solid var(--line);font-size:14px;font-weight:600;color:#ffffffaa}
-.flag span{font-size:22px;filter:grayscale(1) opacity(.45)}
+.flag span{font-size:22px;filter:saturate(.2) opacity(.55)}
 .flag.on{background:linear-gradient(135deg,#ff2e8833,#ffa53a33);border-color:#ff7a4a;color:#fff}
 .flag.on span{filter:none}
 .flags{display:flex;flex-wrap:wrap;gap:8px}
@@ -126,6 +126,32 @@ input:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cyan)}
 .vt.on{background:linear-gradient(160deg,#2b1a55,#3d1650);border-color:#22e3ff88;box-shadow:0 0 18px #22e3ff33}
 .vt.on .e{filter:none}
 .vt.on .n{color:#fff}
+.vcl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:14px 14px 14px;text-align:left;min-height:128px;display:flex;flex-direction:column}
+.vc .e{font-size:34px;line-height:1.1;filter:grayscale(1) brightness(.55)}
+.vc .n{font-weight:750;font-size:14.5px;line-height:1.2;margin-top:8px;color:var(--mute);flex:1}
+.vc .c{font-size:12.5px;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
+.vc .mini{margin-top:6px}
+.vc .lk{position:absolute;top:12px;right:14px;font-size:12px;opacity:.6}
+.vc.on{background:linear-gradient(160deg,#2b1a55,#3d1650);border-color:#22e3ff88;box-shadow:0 0 18px #22e3ff26}
+.vc.on .e{filter:none}.vc.on .n{color:#fff}
+.vc.full{border-color:#ffd23f;box-shadow:0 0 22px #ffd23f40}
+.vc .bd{position:absolute;top:10px;right:10px;height:24px;padding:0 9px;border-radius:999px;background:var(--gold);color:#2a1600;font-size:11px;font-weight:900;display:grid;place-items:center}
+.back{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px 0 14px;border-radius:999px;background:#ffffff14;font-weight:700;margin-top:16px}
+.vhead{display:flex;align-items:center;gap:14px;margin:16px 0 4px}
+.vhead .e{flex:none;width:64px;height:64px;border-radius:999px;display:grid;place-items:center;font-size:34px;background:#ffffff12}
+.vhead.on .e{background:linear-gradient(135deg,#22e3ff,#1aa5ff)}
+.vhead h2{margin:0;font-size:28px;line-height:1.05}
+.vstat{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:14px 18px;margin-top:12px;display:grid;gap:8px}
+.vstat .r{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
+.vstat .r b{color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vstat .ok{color:var(--cyan)}
+.brand{font-size:13px;font-weight:800;color:var(--mute);margin:18px 0 8px 6px;letter-spacing:.02em}
+.mods{display:flex;flex-wrap:wrap;gap:8px}
+.mod{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 10px;border-radius:999px;background:#ffffff0f;border:1px solid var(--line);font-size:14.5px;font-weight:600;color:#ffffffb3;text-align:left;line-height:1.2}
+.mod i{flex:none;width:24px;height:24px;border-radius:999px;border:2px solid #ffffff40;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900}
+.mod.on{background:linear-gradient(135deg,#22e3ff2e,#1aa5ff26);border-color:#22e3ffaa;color:#fff}
+.mod.on i{background:var(--cyan);border-color:var(--cyan);color:#06202c}
 .ach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ac{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:16px}
 .ac .e{width:50px;height:50px;border-radius:999px;display:grid;place-items:center;font-size:24px;background:#ffffff10;filter:grayscale(1);opacity:.5}
@@ -139,11 +165,13 @@ input:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cyan)}
 </style>
 
 <style>
-.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:999px;background:#1a0f33e6;border:1px solid #ffffff22;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 30px #0008}
+.tabfade{position:fixed;left:0;right:0;bottom:0;height:calc(118px + env(safe-area-inset-bottom));z-index:19;pointer-events:none;background:linear-gradient(180deg,#120a2400 0%,#120a24b3 45%,#120a24 78%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);-webkit-mask:linear-gradient(180deg,transparent 0,#000 55%);mask:linear-gradient(180deg,transparent 0,#000 55%)}
+.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:999px;background:linear-gradient(180deg,#2a1850f2,#1a0f33f2);border:1px solid #ffffff2a;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 12px 34px #000c,inset 0 1px 0 #ffffff22}
 .tabs button{height:56px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--mute)}
 .tabs button span{font-size:20px;line-height:1}
 .tabs button.on{background:var(--sun);color:#fff}
 </style>
+<div class="tabfade"></div>
 <nav class="tabs" id="tabs">
   <button data-t="home" class="on"><span>🌴</span>Start</button>
   <button data-t="missions"><span>🎯</span>Missionen</button>
@@ -170,14 +198,14 @@ input:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cyan)}
 .xpsel{display:flex;gap:6px;flex-wrap:wrap}
 .xpsel button{height:44px;padding:0 14px;border-radius:999px;background:#ffffff12;font-weight:700;font-size:14px}
 .xpsel button.on{background:var(--gold);color:#2a1600}
-.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));z-index:60;transform:translate(-50%,-140%);transition:transform .35s cubic-bezier(.2,.9,.25,1);background:#1d1138f2;border:1px solid #ffd23f66;border-radius:999px;padding:12px 20px;font-weight:700;white-space:nowrap;box-shadow:0 10px 30px #000a}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:60;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;transform:translate(-50%,calc(-100% - 40px - env(safe-area-inset-top)));opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s;background:#1d1138f2;border:1px solid #ffd23f66;border-radius:999px;padding:12px 20px;font-weight:700;white-space:nowrap;box-shadow:0 10px 30px #000a}
+.toast.on{transform:translate(-50%,0);opacity:1}
 .toast b{color:var(--gold)}
-.passed{position:fixed;inset:0;z-index:70;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at center,#000000b0 0%,#00000060 45%,transparent 75%)}
+.passed{position:fixed;inset:0;z-index:70;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at center,#0a0414e6 0%,#0a0414b3 40%,#0a041440 75%)}
 .passed.on{opacity:1}
-.passed .in{text-align:center;transform:scale(.7);transition:transform .45s cubic-bezier(.2,1.4,.3,1)}
+.passed .in{text-align:center;max-width:94vw;transform:scale(.7);transition:transform .45s cubic-bezier(.2,1.4,.3,1)}
 .passed.on .in{transform:none}
-.passed .big1{font-size:clamp(44px,13vw,72px);line-height:.95;background:linear-gradient(180deg,#ffe27a,#ffa53a 50%,#ff2e88);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #2a0f4d) drop-shadow(0 0 22px #ff2e8888)}
+.passed .big1{font-size:clamp(40px,12vw,72px);line-height:1;padding:0 .18em .04em .06em;background:linear-gradient(180deg,#ffe27a,#ffa53a 50%,#ff2e88);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #2a0f4d) drop-shadow(0 0 22px #ff2e8888)}
 .passed .sub{font-size:26px;color:#fff;margin-top:8px;text-shadow:0 3px 0 #2a0f4d}
 .passed .lv{display:inline-block;margin-top:14px;padding:8px 20px;border-radius:999px;background:var(--cyan);color:#06202c;font-weight:900;letter-spacing:.06em}
 </style>
@@ -211,11 +239,6 @@ const CONT=[
 ['Südamerika','🦜','AR BO BR CL CO EC GY PY PE SR UY VE'],
 ['Ozeanien','🏝️','AU FJ KI MH FM NR NZ PW PG WS SB TO TV VU']
 ].map(([n,e,s])=>({n,e,codes:s.split(' ')}));
-const VEH=[
-['Land','🛣️',[['Auto','🚗',100],['Sportwagen','🏎️',250],['Cabrio','🚘',150],['Elektroauto','🔋',100],['Geländewagen','🚙',150],['Pick-up','🛻',150],['Wohnmobil','🚐',250],['LKW','🚚',250],['Traktor','🚜',150],['Motorrad','🏍️',250],['Motorroller','🛵',100],['Quad','🏁',150],['Gokart','🏎️',100],['Fahrrad','🚲',50],['E-Scooter','🛴',50],['Skateboard','🛹',50],['Pferd','🐎',150],['Kamel','🐪',250],['Elefant','🐘',500],['Hundeschlitten','🛷',500],['Schneemobil','❄️',250],['Tuk-Tuk','🛺',150],['Straßenbahn','🚋',50],['Hochgeschwindigkeitszug','🚄',100],['Dampflok','🚂',150],['Monstertruck','💥',500],['Bagger','🚧',250]]],
-['Wasser','🌊',[['Tretboot','🦢',50],['Kajak','🛶',100],['Ruderboot','🚣',100],['Segelboot','⛵',250],['Motorboot','🚤',250],['Jetski','💦',250],['Yacht','🛥️',500],['Fähre','⛴️',50],['Kreuzfahrtschiff','🛳️',250],['Stand-up-Paddle','🏄',100],['Surfbrett','🌊',150],['Wasserski','🎿',250],['U-Boot','🐠',750],['Gondel in Venedig','🎭',250]]],
-['Luft','☁️',[['Linienflugzeug','✈️',100],['Kleinflugzeug','🛩️',500],['Helikopter','🚁',500],['Heißluftballon','🎈',500],['Segelflugzeug','🦅',500],['Gleitschirm','🪂',500],['Seilbahn','🚠',50],['Sessellift','🚡',50],['Wasserflugzeug','🛬',750],['Zeppelin','🌥️',1000],['Business Class','🥂',250],['Fallschirm','🎯',1000]]]
-];
 const RANKS=[[1,'Neuling'],[3,'Straßen-Rookie'],[5,'Abenteurer'],[8,'Entdecker'],[12,'Weltenbummler'],[16,'Profi'],[20,'Boss'],[25,'Legende'],[30,'Ikone']];
 const COUNTRY_XP=200;
 const slug=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -228,21 +251,86 @@ const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'.'+m+'.'+y};
 const nf=n=>n.toLocaleString('de-DE');
 const starsOf=xp=>xp<=100?1:xp<=250?2:xp<=500?3:xp<=1000?4:5;
 const starHTML=xp=>{const s=starsOf(xp);return '<span class="stars">'+'★'.repeat(s)+'<u>'+'★'.repeat(5-s)+'</u></span>'};
+const VRAW=[
+['autos','Land','Autos','🚗',100,`VW: Up!, Lupo, Fox, Polo, Polo GTI, Golf, Golf GTI, Golf R, Golf Variant, Jetta, Bora, Vento, Passat, Passat Variant, Arteon, Scirocco, Corrado, Beetle, Touran, Sharan, Caddy, Phaeton, Eos; Audi: A1, A2, A3, A4, A4 Avant, A5, A6, A6 Avant, A7, A8, S3, RS3, RS4, RS6; BMW: 1er, 2er, 3er, 3er Touring, 4er, 5er, 5er Touring, 6er, 7er, 8er, M2, M3, M5; Mercedes-Benz: A-Klasse, B-Klasse, C-Klasse, C-Klasse T-Modell, CLA, CLS, E-Klasse, E-Klasse T-Modell, S-Klasse, AMG C 63; Opel: Corsa, Astra, Insignia, Vectra, Kadett, Zafira, Meriva, Adam, Agila, Omega, Calibra; Ford: Ka, Fiesta, Fiesta ST, Focus, Focus ST, Focus RS, Mondeo, Galaxy, S-Max, C-Max, Escort, Sierra; Skoda: Citigo, Fabia, Scala, Octavia, Octavia RS, Superb, Rapid; Seat: Mii, Ibiza, Leon, Leon Cupra, Toledo, Alhambra; Renault: Twingo, Clio, Clio RS, Mégane, Mégane RS, Laguna, Scénic, Espace, Kangoo; Peugeot: 107, 108, 206, 207, 208, 307, 308, 407, 508; Citroën: C1, C3, C4, C5, Berlingo, Xsara Picasso, Saxo; Fiat: 500, 500 Abarth, Panda, Punto, Tipo, Bravo, Doblò, Multipla, Uno; Toyota: Aygo, Yaris, Corolla, Auris, Prius, Camry, Avensis, Verso; Honda: Jazz, Civic, Civic Type R, Accord; Mazda: 2, 3, 5, 6; Nissan: Micra, Almera, Primera, Note, Pulsar; Hyundai: i10, i20, i30, i30 N, Ioniq, Elantra; Kia: Picanto, Rio, Ceed, Proceed, Stinger, Carens; Volvo: V40, V60, V70, V90, S60, S90, 240; Dacia: Sandero, Logan, Lodgy, Jogger; Mini: One, Cooper, Cooper S, John Cooper Works, Clubman; Smart: Fortwo, Forfour; Suzuki: Swift, Swift Sport, Ignis, Alto, Baleno, Splash; Mitsubishi: Colt, Lancer, Lancer Evolution, Space Star; Subaru: Impreza, Legacy, WRX STI; Alfa Romeo: Giulietta, Giulia, MiTo, 147, 159; Lancia: Ypsilon, Delta; Lexus: IS, ES, LS; Chevrolet: Spark, Aveo, Cruze; Saab: 900, 9-3, 9-5; Jaguar: XE, XF, XJ; Maserati: Ghibli, Quattroporte; Bentley: Flying Spur; Rolls-Royce: Ghost, Phantom`],
+['sport','Land','Sportwagen & Supersportler','🏎️',250,`Porsche: 911 Carrera, 911 Turbo S, 911 GT3, 911 GT3 RS, 911 GT2 RS, 718 Cayman, 718 Cayman GT4, Panamera, 918 Spyder, Carrera GT, 959, 944, 928; Ferrari: 458 Italia, 488 GTB, F8 Tributo, 296 GTB, 812 Superfast, SF90 Stradale, Roma, 12Cilindri, California, LaFerrari, Enzo, F40, F50, Testarossa; Lamborghini: Huracán, Aventador, Revuelto, Temerario, Gallardo, Murciélago, Diablo, Countach; McLaren: 570S, 720S, 750S, Artura, P1, Senna, F1; Aston Martin: Vantage, DB11, DB12, DBS, Valkyrie; Bugatti: Veyron, Chiron, Divo, Tourbillon; Koenigsegg: Agera, Regera, Jesko; Pagani: Zonda, Huayra, Utopia; Mercedes-AMG: GT, GT Black Series, SLS AMG, SLR McLaren, One; BMW: M4, M8, i8, M1; Audi: R8, TT RS, RS5; Nissan: GT-R, 350Z, 370Z, Z, Skyline GT-R R34; Toyota: GR Supra, Supra MK4, GR86, GR Yaris, 2000GT; Honda: NSX; Chevrolet: Corvette C7, Corvette C8, Camaro; Ford: Mustang, Mustang Shelby GT500, GT; Dodge: Challenger, Charger, Viper; Lotus: Elise, Exige, Evora, Emira; Alpine: A110; Maserati: MC20, GranTurismo; Lexus: LFA, RC F; Rimac: Nevera; Mazda: RX-7, RX-8; Subaru: BRZ; Cupra: Leon VZ`],
+['cabrio','Land','Cabrios & Roadster','🌞',150,`Mazda: MX-5; BMW: Z1, Z3, Z4, 2er Cabrio, 4er Cabrio; Mercedes-Benz: SLK, SLC, SL, CLK Cabrio, E-Klasse Cabrio; Porsche: Boxster, 911 Cabrio, 356 Speedster; Audi: TT Roadster, A3 Cabrio, A4 Cabrio, A5 Cabrio; VW: Golf Cabrio, Käfer Cabrio, T-Roc Cabrio, Eos; Mini: Cabrio; Fiat: 500C, 124 Spider, Barchetta; Smart: Fortwo Cabrio; Peugeot: 206 CC, 207 CC; Opel: Cascada, Astra Cabrio, Tigra TwinTop, GT Roadster; Ford: Mustang Convertible; Chevrolet: Corvette Convertible, Camaro Convertible; Jaguar: F-Type, E-Type Roadster; Honda: S2000; Toyota: MR2; Alfa Romeo: Spider; Triumph: Spitfire, TR6; MG: MGB, MGF; Bentley: Continental GTC; Rolls-Royce: Dawn; Ferrari: Portofino; Jeep: Wrangler (offen)`],
+['eauto','Land','Elektroautos','🔋',100,`Tesla: Model S, Model 3, Model X, Model Y, Cybertruck, Roadster; VW: e-Up!, e-Golf, ID.3, ID.4, ID.5, ID.7, ID. Buzz; Audi: e-tron, Q4 e-tron, Q6 e-tron, e-tron GT; BMW: i3, i4, i5, i7, iX, iX1, iX3; Mercedes-Benz: EQA, EQB, EQC, EQE, EQS, EQS SUV; Porsche: Taycan, Macan Electric; Hyundai: Ioniq 5, Ioniq 5 N, Ioniq 6, Kona Elektro, Inster; Kia: e-Niro, EV3, EV6, EV9; Renault: Zoe, Twizy, Mégane E-Tech, 5 E-Tech; Skoda: Enyaq, Elroq; Cupra: Born, Tavascan; Polestar: 2, 3, 4; Volvo: EX30, EX40, EX90; BYD: Dolphin, Atto 3, Seal, Han; Fiat: 500e; Opel: Corsa Electric, Mokka Electric; Peugeot: e-208, e-2008; Nissan: Leaf, Ariya; Mini: Cooper SE, Aceman; Smart: #1, #3; Ford: Mustang Mach-E, F-150 Lightning; Lucid: Air; Rivian: R1T, R1S; Xpeng: G6; NIO: ET5; Lotus: Eletre; Dacia: Spring; Honda: e; Jaguar: I-Pace; Toyota: bZ4X`],
+['suv','Land','SUVs & Geländewagen','🚙',150,`VW: T-Cross, T-Roc, Taigo, Tiguan, Touareg, Teramont; Audi: Q2, Q3, Q5, Q7, Q8, RS Q8; BMW: X1, X2, X3, X4, X5, X6, X7, XM; Mercedes-Benz: GLA, GLB, GLC, GLE, GLS, G-Klasse, AMG G 63; Porsche: Macan, Cayenne; Land Rover: Defender, Defender (klassisch), Discovery, Range Rover, Range Rover Sport, Range Rover Evoque, Range Rover Velar; Jeep: Wrangler, Grand Cherokee, Cherokee, Compass, Renegade; Toyota: Land Cruiser, RAV4, C-HR, Yaris Cross, FJ Cruiser; Ford: Puma, Kuga, EcoSport, Explorer, Bronco; Opel: Mokka, Crossland, Grandland, Frontera; Skoda: Kamiq, Karoq, Kodiaq, Yeti; Seat: Arona, Ateca, Tarraco; Cupra: Formentor; Hyundai: Bayon, Kona, Tucson, Santa Fe; Kia: Stonic, Niro, Sportage, Sorento; Nissan: Juke, Qashqai, X-Trail, Patrol; Dacia: Duster, Bigster; Volvo: XC40, XC60, XC90; Mazda: CX-3, CX-30, CX-5, CX-60; Peugeot: 2008, 3008, 5008; Renault: Captur, Kadjar, Arkana, Austral; Suzuki: Jimny, Vitara, S-Cross; Mitsubishi: Pajero, Outlander, ASX; Lexus: NX, RX; Subaru: Forester, Outback; Honda: HR-V, CR-V; Lada: Niva; Hummer: H1, H2; Cadillac: Escalade; Chevrolet: Tahoe; Lamborghini: Urus; Bentley: Bentayga; Rolls-Royce: Cullinan; Maserati: Levante; Aston Martin: DBX; Ferrari: Purosangue`],
+['pickup','Land','Pick-ups & US-Cars','🛻',150,`Ford: F-150, F-150 Raptor, Ranger, Ranger Raptor, Crown Victoria, Thunderbird; Dodge: Ram 1500, Ram TRX, Durango; Chevrolet: Silverado, Colorado, Impala, Bel Air, Suburban; GMC: Sierra, Hummer EV; Toyota: Hilux, Tacoma, Tundra; Nissan: Navara, Titan; Mitsubishi: L200; VW: Amarok; Isuzu: D-Max; Jeep: Gladiator; Mercedes-Benz: X-Klasse; Cadillac: Eldorado, DeVille, CT5; Lincoln: Continental, Navigator, Town Car; Chrysler: 300C, Pacifica; Buick: Riviera; Pontiac: Firebird, GTO; Plymouth: Barracuda; - : Yellow Cab (New York)`],
+['oldtimer','Land','Oldtimer & Klassiker','🕰️',250,`VW: Käfer, Bulli T1, Bulli T2, Golf 1, Golf 1 GTI, Karmann Ghia, Kübelwagen; Mercedes-Benz: 300 SL Flügeltürer, Pagode W113, Strich-Acht, W123, W124, 190 E; Porsche: 356, 911 F-Modell, 912; BMW: Isetta, 507, 2002, E30 M3; Opel: GT, Manta, Kadett B, Rekord; Ford: Model T, Mustang 1965, Capri, Taunus; Citroën: 2CV (Ente), DS, Traction Avant, HY; Fiat: 500 (klassisch), 600; Austin: Mini (klassisch), Healey 3000; Jaguar: E-Type, Mark II, XK120; Trabant: 601; Wartburg: 353; Lada: 2101; DeLorean: DMC-12; Chevrolet: Corvette C1, Camaro 1969; Cadillac: Fleetwood 1959; Alfa Romeo: Spider Duetto; Lancia: Stratos, Delta Integrale; Ferrari: 250 GTO, Dino 246; Aston Martin: DB4, DB5; Rolls-Royce: Silver Shadow; Bentley: R-Type; Volvo: Amazon, P1800; Saab: 96; Renault: 4, 5 Turbo; Peugeot: 205 GTI, 404; Toyota: Celica, Corolla AE86; Datsun: 240Z; NSU: Prinz, Ro 80; Borgward: Isabella; DKW: Junior; Messerschmitt: Kabinenroller; Goggomobil: T250; Land Rover: Series I`],
+['camper','Land','Wohnmobile & Vans','🚐',250,`VW: Bulli T3, Bulli T4, Bulli T5, Bulli T6, California, Grand California, Crafter; Mercedes-Benz: Sprinter, Vito, V-Klasse, Marco Polo; Hymer: B-Klasse, Exsis, Grand Canyon; Knaus: BoxStar, Van TI, Sun TI; Dethleffs: Globebus, Trend; Hobby: Optima; Bürstner: Lyseo; Carthago: Chic; Westfalia: Club Joker, Columbus; Pössl: Summit, Roadcamp; Fiat: Ducato; Ford: Transit, Transit Custom Nugget; Renault: Trafic, Master; Peugeot: Boxer; Citroën: Jumper; Morelo: Palace; Concorde: Liner; Niesmann+Bischoff: Flair; Airstream: Wohnwagen; - : Wohnwagen, Dachzelt-Camper, Tiny House auf Rädern, Expeditionsmobil, US-Motorhome`],
+['lkw','Land','LKW & Transporter','🚚',250,`Mercedes-Benz: Actros, Arocs, Atego, Unimog, Zetros; MAN: TGX, TGS, TGL, TGE; Scania: R-Serie, S-Serie; Volvo: FH16, FH, FM; DAF: XF, XG+, CF; Iveco: S-Way, Stralis, Daily; Renault: T-Serie, Magnum; Tesla: Semi; Freightliner: Cascadia; Kenworth: W900; Peterbilt: 379; Mack: Anthem; Kamaz: Rallye-LKW; - : Sattelzug, Leicht-LKW, Muldenkipper, Betonmischer, Abschleppwagen, Drehleiter (Feuerwehr), Müllwagen, Tanklaster, Autotransporter, Kühllaster`],
+['bus','Land','Busse','🚌',50,`Mercedes-Benz: Citaro, Tourismo, Travego, Sprinter City; MAN: Lion's City, Lion's Coach; Setra: S 515 HD, S 531 DT; Neoplan: Cityliner, Skyliner, Tourliner; Solaris: Urbino; Iveco: Crossway; Volvo: 9700; VDL: Citea; Irizar: i8; - : Routemaster (London), Doppeldecker-Sightseeingbus, Gelenkbus, Oberleitungsbus, Fernbus, US-Schulbus, Nachtbus, Flughafenbus, Partybus, Jeepney (Philippinen), Chicken Bus (Mittelamerika), Postauto (Schweiz), Elektrobus, Wasserstoffbus, Autonomer Shuttle`],
+['traktor','Land','Traktoren & Landmaschinen','🚜',150,`Fendt: 211 Vario, 516 Vario, 724 Vario, 942 Vario, 1050 Vario, Farmer (Oldtimer); John Deere: 5E, 6R, 7R, 8R, 9R; Claas: Arion, Axion, Xerion, Lexion (Mähdrescher), Jaguar (Feldhäcksler); Deutz-Fahr: Agrotron, 6er-Serie; Case IH: Puma, Magnum, Quadtrac; New Holland: T6, T7, CR (Mähdrescher); Massey Ferguson: MF 35, 5S, 8S; Valtra: N-Serie, T-Serie; Steyr: Expert, Profi; Kubota: M-Serie; JCB: Fastrac; Lindner: Unitrac; Lamborghini: Trattori; - : Lanz Bulldog, Porsche-Diesel Junior, Hanomag R16, Eicher (Oldtimer), Güldner, IHC (Oldtimer), Aufsitzrasenmäher, Rübenroder, Teleskoplader, Hoflader, Einachsschlepper`],
+['bau','Land','Baumaschinen','🚧',250,`Liebherr: Mobilbagger, Raupenbagger, Radlader, Mobilkran, Turmdrehkran; Caterpillar: 320 Bagger, D9 Planierraupe, 797 Muldenkipper, 950 Radlader; Komatsu: PC210; Volvo: EC220, L120 Radlader; JCB: 3CX Baggerlader; Bobcat: Kompaktlader; Wacker Neuson: Minibagger, Dumper; Hitachi: Zaxis; Hamm: Walzenzug; Bomag: Tandemwalze; Kramer: Radlader; - : Minibagger, Gabelstapler, Hubsteiger, Teleskopstapler, Asphaltfertiger, Straßenwalze, Planierraupe, Dumper`],
+['moto','Land','Motorräder','🏍️',250,`BMW: R 1250 GS, R 1300 GS, R nineT, S 1000 RR, M 1000 RR, F 900 R, F 800 GS, G 310 R, K 1600, R 18; Honda: CBR 125R, CBR 600RR, CBR 1000RR Fireblade, CB 500, CB 650R, CB 1000R, Hornet, Africa Twin, Transalp, NC 750X, Gold Wing, Rebel 500, Shadow, MSX 125 Grom, Monkey; Yamaha: MT-125, MT-07, MT-09, MT-10, R125, R7, R6, R1, Ténéré 700, XSR 700, XSR 900, Tracer 9, FJR 1300, XT 660, SR 500, V-Max; Kawasaki: Ninja 400, Ninja 650, ZX-6R, ZX-10R, Ninja H2, Z 650, Z 900, Z H2, Versys 650, Vulcan S, W 800, KLR 650; Suzuki: GSX-R 600, GSX-R 750, GSX-R 1000, Hayabusa, SV 650, GSX-S 1000, V-Strom 650, V-Strom 1050, Bandit, DR 650, Katana; Ducati: Panigale V2, Panigale V4, Monster, Multistrada, Scrambler, Diavel, Streetfighter V4, Hypermotard, SuperSport, 916; KTM: 125 Duke, 390 Duke, 790 Duke, 1290 Super Duke R, RC 390, 390 Adventure, 890 Adventure, 1290 Super Adventure, EXC 300, SX 450; Harley-Davidson: Sportster, Iron 883, Fat Boy, Fat Bob, Softail, Street Glide, Road King, Electra Glide, Pan America, LiveWire; Triumph: Street Triple, Speed Triple, Trident, Bonneville, Thruxton, Scrambler 1200, Tiger 900, Rocket 3, Daytona; Aprilia: RS 125, RS 660, RSV4, Tuono, Tuareg 660; MV Agusta: F3, Brutale, Dragster; Moto Guzzi: V7, V85 TT, California; Royal Enfield: Bullet, Classic 350, Himalayan, Interceptor 650, Continental GT; Indian: Scout, Chief, FTR; Husqvarna: Vitpilen, Svartpilen, 701 Enduro; Benelli: Leoncino, TRK 502; MZ: TS 150, ETZ 250; BSA: Gold Star; Zero: SR/F; Ural: Gespann; - : Chopper, Trike, Gespann mit Beiwagen, Dirtbike, Supermoto, Trial-Motorrad`],
+['roller','Land','Roller & Mopeds','🛵',100,`Vespa: Primavera, Sprint, GTS 300, PX 125, Elettrica; Piaggio: Ciao, Zip, Liberty, Beverly, MP3; Honda: Super Cub, Dax, PCX 125, SH 125, Forza 350, X-ADV; Yamaha: Aerox, BW's, NMAX, XMAX, TMAX; Kymco: Agility, Like, DT X360; Peugeot: Kisbee, Speedfight; Simson: S50, S51, Schwalbe, SR50, Star, Habicht; Zündapp: Bella, KS 50; Kreidler: Florett; Puch: Maxi; Hercules: Prima; Lambretta: LI 150; NIU: NQi, MQi; Silence: S01; BMW: C 400, CE 04; SYM: Jet 14; Solex: Velosolex; - : Mofa, Leihroller (Sharing)`],
+['offroad','Land','Quads, Buggys & Karts','🏁',150,`Polaris: Sportsman, RZR, Ranger; Can-Am: Outlander, Renegade, Maverick X3; Yamaha: Raptor 700, YFZ 450, Grizzly; Honda: TRX, Pioneer; Kawasaki: Brute Force, Teryx; Suzuki: KingQuad; CFMoto: CForce; - : Indoor-Kart, Outdoor-Kart, Elektrokart, Rennkart (Rotax), Schaltkart, Crosskart, Strandbuggy, Dünenbuggy (Wüste), Side-by-Side, Rallycross-Buggy, Seifenkiste, Kettcar, Bobbycar`],
+['rad','Land','Fahrräder','🚲',50,`- : Hollandrad, Citybike, Trekkingrad, Rennrad, Gravelbike, Mountainbike Hardtail, Mountainbike Fully, Enduro-Bike, Downhill-Bike, BMX, Dirt-Jump-Bike, Fixie, Singlespeed, Klapprad, Brompton, Tandem, Liegerad, Lastenrad, E-Bike, E-MTB, S-Pedelec, Fatbike, Einrad, Hochrad, Bonanzarad, Bahnrad, Zeitfahrrad, Dreirad, Velotaxi, Leihrad (Sharing), Handbike`],
+['micro','Land','E-Scooter, Boards & Co.','🛴',50,`- : E-Scooter (Leih), E-Scooter (eigener), Tretroller, Stunt-Scooter, Kickbike, Skateboard, Longboard, Cruiser-Board, Waveboard, Elektro-Skateboard, Onewheel, Hoverboard, Segway, Monowheel, Inlineskates, Rollschuhe, Ski, Snowboard, Langlaufski, Schlitten, Rodelbahn-Bob, Sommerrodelbahn, Snowbike, Snowscoot, Mountainboard, Bollerwagen`],
+['zug','Land','Züge','🚄',100,`Deutsche Bahn: ICE 1, ICE 2, ICE 3, ICE 4, ICE T, ICE L, Intercity, IC 2 (Doppelstock), Regionalexpress, S-Bahn; ÖBB: Railjet, Nightjet; SBB: Giruno, Glacier Express, Bernina Express, GoldenPass Express; SNCF: TGV, Ouigo; Eurostar: e320; Trenitalia: Frecciarossa 1000; Italo: AGV; Renfe: AVE, Talgo; JR: Shinkansen N700, Shinkansen E5, Shinkansen E7; China Railway: Fuxing CR400; Korail: KTX; Amtrak: Acela; - : Transrapid Shanghai, Flixtrain, Orient Express, Transsibirische Eisenbahn, Rocky Mountaineer, The Ghan, Indian Pacific, Jacobite (Dampfzug Schottland), Flying Scotsman, Darjeeling Himalayan Railway, Brockenbahn, Rasender Roland, Molli, Harzer Schmalspurbahn, Jungfraubahn, Gornergratbahn, Pilatusbahn, Zugspitzbahn, Museumseisenbahn, Dampflok-Sonderfahrt, Draisine, Autozug`],
+['stadt','Land','U-Bahn, Tram & Co.','🚋',50,`- : U-Bahn Berlin, S-Bahn Berlin, U-Bahn Hamburg, U-Bahn München, Wuppertaler Schwebebahn, Straßenbahn Wien, Straßenbahn Zürich, Straßenbahn Prag, Straßenbahn Budapest, Straßenbahn Amsterdam, Straßenbahn Lissabon (Linie 28), Nostalgie-Tram Istanbul, London Underground, Pariser Métro, Metro Madrid, Metro Barcelona, Metro Rom, Metro Athen, Metro Lissabon, Stockholmer Tunnelbana, Moskauer Metro, New York Subway, Chicago L, Cable Car San Francisco, Metro Mexiko-Stadt, Tokyo Metro, Seoul Metro, Hongkong MTR, Doppelstock-Tram Hongkong, Singapur MRT, Dubai Metro, Straßenbahn Melbourne, Monorail, Flughafen-Peoplemover`],
+['seilbahn','Land','Seil- & Bergbahnen','🚠',50,`- : Gondelbahn, Sessellift, Schlepplift, Standseilbahn, Seilbahn Zugspitze, Nebelhornbahn, Jennerbahn, Predigtstuhlbahn, Feldbergbahn, Seilbahn Koblenz, Pfänderbahn, Dachstein-Gletscherbahn, Hintertuxer Gletscherbahn, 3S-Bahn Kitzbühel, Titlis Rotair, Stanserhorn Cabrio, Schilthornbahn, Matterhorn Glacier Paradise, Säntisbahn, Aiguille du Midi, Funiculaire Montmartre, Elevador de Santa Justa, Emirates Air Line London, Roosevelt Island Tramway, Zuckerhut-Seilbahn Rio, Mi Teleférico La Paz, Tafelberg-Seilbahn Kapstadt, Ngong Ping 360 Hongkong, Peak Tram Hongkong, Peak 2 Peak Whistler, Ba Na Hills Cable Car`],
+['tiere','Land','Tiere','🐎',150,`- : Pferd, Pony, Islandpferd, Westernpferd, Esel, Maultier, Kamel, Dromedar, Elefant, Yak, Hundeschlitten, Rentierschlitten, Pferdekutsche, Fiaker (Wien), Planwagen, Pferdeschlitten, Ochsenkarren`],
+['spezial','Land','Exoten & Spezial','💥',250,`- : Monstertruck, Tuk-Tuk, Fahrradrikscha, Rikscha (gezogen), Schneemobil, Pistenraupe, Hovercraft, Amphibienfahrzeug, Golfcart, Stretch-Limousine, Black Cab (London), Formel-Rennwagen, Rallyeauto, Driftauto, Dragster, Panzer (Mitfahrt), Militär-LKW, Feuerwehrauto, Polizeiauto (Mitfahrt), Jeep-Safari, Trabi-Safari, Gästebob (Bobbahn), Zorbing-Ball, Mondbuggy-Nachbau`],
+['paddel','Wasser','Paddel- & Ruderboote','🛶',100,`- : Tretboot, Tretboot mit Rutsche, Kajak, Seekajak, Wildwasserkajak, Kanadier, Kanu, Packraft, Faltboot, Ruderboot, Ruder-Vierer, Ruder-Achter, Drachenboot, Schlauchboot, Rafting-Boot, Stand-up-Paddle, Floß, Gondel (Venedig), Spreewaldkahn, Punting (Cambridge), Einbaum, Auslegerkanu`],
+['segel','Wasser','Segelboote','⛵',250,`- : Optimist, Jolle, Laser, 470er, Pirat, Folkeboot, Drachen, Katamaran, Hobie Cat, Trimaran, Segelyacht, Fahrtenyacht, Regattayacht, Traditionssegler, Plattbodenschiff, Zeesenboot, Windjammer, Großsegler, Gorch Fock, Alexander von Humboldt II, Piratenschiff-Nachbau, Dhau, Felukke, Dschunke, Windsurfbrett, Wingfoil, Strandsegler, Eissegler`],
+['motorboot','Wasser','Motorboote & Yachten','🚤',250,`Riva: Aquarama, Iseo; Sunseeker: Manhattan, Predator; Princess: V40; Azimut: 50; Bayliner: VR5; Boston Whaler: Montauk; Sea Ray: Sundancer; Frauscher: 858 Fantom; Boesch: 750; - : Mietboot (führerscheinfrei), Schlauchboot mit Außenborder, Hausboot, Speedboot, Offshore-Rennboot, RIB-Speedboot-Tour, Jetboot (Neuseeland), Airboat (Everglades), Motoryacht, Superyacht, Motorkatamaran, Fischerboot, Krabbenkutter, Lotsenboot, Seenotrettungskreuzer (Mitfahrt), Wassertaxi, Glasbodenboot, U-Boot (Touristen), Halbtaucher`],
+['jetski','Wasser','Jetskis & Wassersport','💦',250,`Sea-Doo: Spark, GTI, GTX, RXP-X; Yamaha: WaveRunner VX, WaveRunner FX, SuperJet; Kawasaki: Ultra 310, SX-R; - : Jetski (Leih), Jetski-Tour, Wasserski, Wasserski-Lift, Wakeboard, Wakesurf, Kneeboard, Bananenboot, Tube, Flyboard, Jetpack (Wasser), E-Foil, Hydrofoil, Kitesurf, Surfbrett, Bodyboard, Seabob, Unterwasser-Scooter, Parasailing`],
+['schiff','Wasser','Schiffe, Fähren & Kreuzfahrt','🛳️',150,`AIDA: AIDAnova, AIDAcosma, AIDAprima, AIDAperla, AIDAbella, AIDAluna, AIDAdiva, AIDAblu, AIDAsol, AIDAmar, AIDAstella, AIDAaura, AIDAvita, AIDAcara; TUI Cruises: Mein Schiff 1, Mein Schiff 2, Mein Schiff 3, Mein Schiff 4, Mein Schiff 5, Mein Schiff 6, Mein Schiff 7; Royal Caribbean: Icon of the Seas, Star of the Seas, Utopia of the Seas, Wonder of the Seas, Symphony of the Seas, Harmony of the Seas, Allure of the Seas, Oasis of the Seas; MSC: World Europa, World America, Euribia, Grandiosa, Meraviglia; Costa: Smeralda, Toscana; Cunard: Queen Mary 2, Queen Elizabeth, Queen Anne; Norwegian: Prima, Bliss; Hurtigruten: Richard With, Nordnorge, Trollfjord; Hapag-Lloyd: Europa, Europa 2; Phoenix: Amera, Artania; - : Flusskreuzfahrt, Raddampfer, Ausflugsschiff, Hafenrundfahrt, Helgoland-Fähre, Ostfriesische Inselfähre, Bodensee-Fähre, Elbfähre (HADAG), Fähre Kiel–Oslo, Fähre Puttgarden–Rødby, Fähre Rostock–Gedser, Fähre Travemünde–Helsinki, Fähre Dover–Calais, Fähre Genua–Sardinien, Fähre nach Mallorca, Staten Island Ferry, Star Ferry Hongkong, Bosporus-Fähre, Schnellfähre, Autofähre, Eisbrecher, Frachtschiffreise`],
+['jet','Luft','Verkehrsflugzeuge','✈️',100,`Airbus: A220, A300, A310, A318, A319, A320, A320neo, A321, A321neo, A321XLR, A330, A330neo, A340, A350-900, A350-1000, A380; Boeing: 707, 717, 727, 737 Classic, 737 NG, 737 MAX, 747-400, 747-8, 757, 767, 777, 777X, 787-8 Dreamliner, 787-9 Dreamliner, 787-10 Dreamliner; McDonnell Douglas: DC-9, DC-10, MD-11, MD-80; Embraer: ERJ 145, E170, E175, E190, E195, E190-E2, E195-E2; Bombardier: CRJ 200, CRJ 700, CRJ 900, Dash 8 Q400; ATR: 42, 72; COMAC: ARJ21, C919; Fokker: 50, 70, 100; Saab: 340, 2000; Sukhoi: Superjet 100; Dornier: 328; De Havilland: Dash 7, Twin Otter; Avro: RJ85; Lockheed: L-1011 TriStar; Tupolev: Tu-154; Aérospatiale-BAC: Concorde; Douglas: DC-3; Junkers: Ju 52`],
+['klein','Luft','Kleinflugzeuge & Privatjets','🛩️',500,`Cessna: 152, 172 Skyhawk, 182 Skylane, 206, 208 Caravan, Citation; Piper: J-3 Cub, PA-18 Super Cub, PA-28 Cherokee, PA-28 Archer, PA-34 Seneca; Diamond: DA20, DA40, DA42, DA62; Cirrus: SR20, SR22, Vision Jet; Beechcraft: Bonanza, Baron, King Air; Robin: DR400; Mooney: M20; Extra: 300; Pilatus: PC-6 Porter, PC-12; De Havilland: Beaver, Tiger Moth; Bücker: Jungmann; Antonov: An-2; Learjet: 75; Embraer: Phenom 300; Dassault: Falcon 7X; Gulfstream: G650; Bombardier: Global 7500; - : Ultraleichtflugzeug, Wasserflugzeug, Doppeldecker, Kunstflugzeug, Rundflug, Privatjet`],
+['heli','Luft','Helikopter','🚁',500,`Airbus Helicopters: H125, H130, H135, H145, H160, EC135, Super Puma; Bell: 206 JetRanger, 407, 412, 429, 505, UH-1 Huey; Robinson: R22, R44, R66; Sikorsky: S-76, S-92, Black Hawk; Leonardo: AW109, AW139, AW169; MD Helicopters: MD 500, MD 902; Guimbal: Cabri G2; Schweizer: 300; Mil: Mi-8; Boeing: CH-47 Chinook; - : Helikopter-Rundflug, Heliskiing, Rettungshubschrauber (Mitflug)`],
+['luftsport','Luft','Ballon, Gleitschirm & Co.','🎈',500,`- : Heißluftballon, Gasballon, Fesselballon, Zeppelin NT, Gleitschirm (Tandem), Gleitschirm (Solo), Paramotor, Speedflyer, Drachenflieger, Segelflugzeug, Kunstflug-Segelflugzeug, Motorsegler, Ultraleicht-Trike, Gyrocopter, Fallschirm (Tandem), Fallschirm (Solo), Wingsuit, Indoor Skydiving, Personendrohne`],
+['klasse','Luft','Reiseklassen & Flug-Erlebnisse','🥂',250,`- : Economy Class, Premium Economy, Business Class, First Class, Suite (First), A380-Oberdeck, Bar an Bord, Lie-Flat-Sitz, Upgrade bekommen, Nachtflug, Langstrecke über 12 Stunden, Ultralangstrecke über 17 Stunden, Flug über den Äquator, Flug über die Datumsgrenze, Polarroute, Cockpit-Besuch, Propellermaschine, Spektakuläre Landung, Erster Flug allein, Privatjet-Flug`]
+];
+const VCATS=VRAW.map(([id,g,n,e,xp,raw])=>{
+  const models=[];
+  for(const grp of raw.split(';')){
+    const i=grp.indexOf(':');const b=grp.slice(0,i).trim();
+    for(const m of grp.slice(i+1).split(',').map(s=>s.trim()).filter(Boolean)){
+      const full=(b==='-'||m.startsWith(b))?m:b+' '+m;
+      models.push({id:id+':'+slug(full),b:b==='-'?'':b,m,n:full});
+    }
+  }
+  return {id,g,n,e,xp,models};
+});
+const VG=[['Land','🛣️'],['Wasser','🌊'],['Luft','☁️']];
+const MODEL_XP=10;
+const bonusOf=n=>Math.max(500,Math.round(n*20/50)*50);
+/* alte Fahrzeug-IDs (v1) → neue Klasse | passendes Modell */
+const OLDV={auto:'autos',sportwagen:'sport',cabrio:'cabrio',elektroauto:'eauto',gelaendewagen:'suv','pick-up':'pickup',wohnmobil:'camper',lkw:'lkw',traktor:'traktor',motorrad:'moto',motorroller:'roller',quad:'offroad',gokart:'offroad',fahrrad:'rad','e-scooter':'micro',skateboard:'micro|Skateboard',pferd:'tiere|Pferd',kamel:'tiere|Kamel',elefant:'tiere|Elefant',hundeschlitten:'tiere|Hundeschlitten',schneemobil:'spezial|Schneemobil','tuk-tuk':'spezial|Tuk-Tuk',strassenbahn:'stadt',hochgeschwindigkeitszug:'zug',dampflok:'zug|Dampflok-Sonderfahrt',monstertruck:'spezial|Monstertruck',bagger:'bau',tretboot:'paddel|Tretboot',kajak:'paddel|Kajak',ruderboot:'paddel|Ruderboot',segelboot:'segel|Segelyacht',motorboot:'motorboot',jetski:'jetski|Jetski (Leih)',yacht:'motorboot|Motoryacht',faehre:'schiff|Autofähre',kreuzfahrtschiff:'schiff','stand-up-paddle':'paddel|Stand-up-Paddle',surfbrett:'jetski|Surfbrett',wasserski:'jetski|Wasserski','u-boot':'motorboot|U-Boot (Touristen)','gondel-in-venedig':'paddel|Gondel (Venedig)',linienflugzeug:'jet',kleinflugzeug:'klein',helikopter:'heli',heissluftballon:'luftsport|Heißluftballon',segelflugzeug:'luftsport|Segelflugzeug',gleitschirm:'luftsport',seilbahn:'seilbahn|Gondelbahn',sessellift:'seilbahn|Sessellift',wasserflugzeug:'klein|Wasserflugzeug',zeppelin:'luftsport|Zeppelin NT','business-class':'klasse|Business Class',fallschirm:'luftsport'};
 
 /* ================= STATE ================= */
 const KEY='lifemode';
-const fresh=()=>({v:1,name:'Spieler',done:{},custom:[],countries:{},veh:{},customVeh:[]});
+const fresh=()=>({v:2,name:'Spieler',done:{},custom:[],countries:{},vm:{},vman:{},vcust:[],vmods:[]});
 function migrate(s){
   if(!s||typeof s!=='object')return fresh();
   const f=fresh();
   for(const k in f)if(s[k]===undefined)s[k]=f[k];
-  if(!Array.isArray(s.custom))s.custom=[];
-  if(!Array.isArray(s.customVeh))s.customVeh=[];
-  for(const o of [s.done,s.countries,s.veh])for(const k in o){if(typeof o[k]==='string')o[k]={d:o[k],ts:Date.parse(o[k])||0}}
-  s.v=1;return s;
+  for(const k of ['custom','vcust','vmods'])if(!Array.isArray(s[k]))s[k]=[];
+  for(const k of ['done','countries','vm','vman'])if(!s[k]||typeof s[k]!=='object'||Array.isArray(s[k]))s[k]={};
+  for(const o of [s.done,s.countries,s.vm,s.vman])for(const k in o){if(typeof o[k]==='string')o[k]={d:o[k],ts:Date.parse(o[k])||0}}
+  if(!s.v||s.v<2){
+    /* v1: ganze Fahrzeugtypen → Klassen bzw. passende Modelle */
+    for(const old in (s.veh||{})){
+      const e=s.veh[old],key=old.replace(/^v:/,''),map=OLDV[key];
+      if(map){const[c,m]=map.split('|');const vc=VCATS.find(x=>x.id===c);const mm=m&&vc&&vc.models.find(x=>x.n===m);
+        if(mm)s.vm[mm.id]=e;else if(!s.vman[c]||s.vman[c].ts>e.ts)s.vman[c]=e;}
+    }
+    for(const cv of (s.customVeh||[])){
+      const id='oc:'+cv.id.replace(/^ov:/,'');
+      s.vcust.push({id,g:cv.g||'Land',n:cv.n,e:cv.e||'⭐',xp:cv.xp||150});
+      if(s.veh&&s.veh[cv.id])s.vman[id]=s.veh[cv.id];
+    }
+    delete s.veh;delete s.customVeh;
+  }
+  s.v=2;return s;
 }
 let S;try{S=migrate(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=fresh()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+save();
 
 function allMissions(){
   const out=[];
@@ -250,20 +338,21 @@ function allMissions(){
   for(const m of S.custom)out.push({id:m.id,cat:m.cat,t:m.t,xp:m.xp,own:1});
   return out;
 }
-function allVeh(){
-  const out=[];
-  for(const [g,ge,list] of VEH)for(const [n,e,xp] of list)out.push({id:'v:'+slug(n),g,n,e,xp});
-  for(const v of S.customVeh)out.push({id:v.id,g:v.g,n:v.n,e:v.e||'⭐',xp:v.xp||150,own:1});
+function allVCats(){
+  const out=VCATS.map(c=>({...c,models:c.models.concat(S.vmods.filter(m=>m.cat===c.id).map(m=>({id:m.id,b:'Eigene',m:m.n,n:m.n,own:1})))}));
+  for(const c of S.vcust)out.push({id:c.id,g:c.g,n:c.n,e:c.e,xp:c.xp,own:1,models:S.vmods.filter(m=>m.cat===c.id).map(m=>({id:m.id,b:'Eigene',m:m.n,n:m.n,own:1}))});
+  for(const c of out){c.got=c.models.filter(m=>S.vm[m.id]).length;c.on=c.got>0||!!S.vman[c.id];c.full=c.models.length>0&&c.got===c.models.length;c.bonus=bonusOf(c.models.length)}
   return out;
 }
+function vActDate(c){let best=S.vman[c.id]||null;for(const m of c.models){const e=S.vm[m.id];if(e&&(!best||e.ts<best.ts))best=e}return best}
 const catOf=id=>CATS.find(c=>c.id===id)||CATS[0];
 function totals(){
-  const ms=allMissions(),vs=allVeh();
+  const ms=allMissions(),vs=allVCats();
   let xp=0,md=0;for(const m of ms)if(S.done[m.id]){xp+=m.xp;md++}
-  let vd=0;for(const v of vs)if(S.veh[v.id]){xp+=v.xp;vd++}
+  let vd=0,vmd=0;for(const c of vs){if(c.on){xp+=c.xp;vd++}if(c.full)xp+=c.bonus;xp+=c.got*MODEL_XP;vmd+=c.got}
   const cd=Object.keys(S.countries).length;xp+=cd*COUNTRY_XP;
   const allC=CONT.reduce((a,c)=>a+c.codes.length,0);
-  return{xp,md,mt:ms.length,vd,vt:vs.length,cd,ct:allC,ms,vs};
+  return{xp,md,mt:ms.length,vd,vt:vs.length,vmd,cd,ct:allC,ms,vs};
 }
 const need=L=>100*L*(L-1);
 function levelOf(xp){let L=1;while(need(L+1)<=xp)L++;return L}
@@ -273,7 +362,7 @@ const rankOf=L=>{let r=RANKS[0][1];for(const [l,n] of RANKS)if(L>=l)r=n;return r
 function achs(T){
   const inCont=c=>c.codes.filter(x=>S.countries[x]).length;
   const contsDone=CONT.filter(c=>inCont(c)>0).length;
-  const vg=g=>T.vs.filter(v=>v.g===g&&S.veh[v.id]).length;
+  const vg=g=>T.vs.filter(v=>v.g===g&&v.on).length;
   const catFull=CATS.some(c=>T.ms.filter(m=>m.cat===c.id).every(m=>S.done[m.id]));
   const legend=T.ms.some(m=>m.xp>1000&&S.done[m.id]);
   const L=levelOf(T.xp);
@@ -289,10 +378,13 @@ function achs(T){
     ['🪐','Planet erledigt','100 Länder besucht',T.cd>=100],
     ['🧭','Alle Kontinente','Je 1 Land auf 6 Kontinenten',contsDone>=6],
     ['🏰','Europa-Kenner','20 Länder in Europa',inCont(CONT[0])>=20],
-    ['🔑','Fuhrpark','10 Fahrzeuge freigeschaltet',T.vd>=10],
-    ['🚀','Alles, was fährt','30 Fahrzeuge freigeschaltet',T.vd>=30],
-    ['🦅','Himmelsstürmer','3 Luftfahrzeuge',vg('Luft')>=3],
-    ['⚓','Kapitän','5 Wasserfahrzeuge',vg('Wasser')>=5],
+    ['🔑','Fuhrpark','10 Fahrzeugklassen aktiviert',T.vd>=10],
+    ['🚀','Alles, was fährt','25 Fahrzeugklassen aktiviert',T.vd>=25],
+    ['🚗','Sammler','50 Modelle abgehakt',T.vmd>=50],
+    ['🏁','Garagenkönig','200 Modelle abgehakt',T.vmd>=200],
+    ['🧰','Komplettist','Eine Fahrzeugklasse komplett',T.vs.some(c=>c.full)],
+    ['🦅','Himmelsstürmer','3 Luft-Klassen aktiviert',vg('Luft')>=3],
+    ['⚓','Kapitän','4 Wasser-Klassen aktiviert',vg('Wasser')>=4],
     ['💎','Kategorie 100 %','Eine Kategorie komplett',catFull],
     ['⭐','Legendär','Eine 5-Sterne-Mission',legend],
     ['📈','Level 5','Level 5 erreicht',L>=5],
@@ -303,7 +395,7 @@ function achs(T){
 
 /* ================= UI ================= */
 const $=id=>document.getElementById(id);
-let tab='home',mCat='all',mFilter='open',mQ='',cSeg='countries',cQ='';
+let tab='home',mCat='all',mFilter='open',mQ='',cSeg='countries',cQ='',vCat=null,vF='all',vQ='';
 try{const t=localStorage.getItem(KEY+':tab');if(t)tab=t}catch(e){}
 
 function hero(T){
@@ -334,13 +426,13 @@ function render(){
     const feed=[];
     for(const m of T.ms)if(S.done[m.id])feed.push({ts:S.done[m.id].ts,e:catOf(m.cat).e,t:m.t,s:'Mission · '+fmtD(S.done[m.id].d),xp:m.xp});
     for(const c in S.countries)feed.push({ts:S.countries[c].ts,e:flag(c),t:cName(c),s:'Land besucht · '+fmtD(S.countries[c].d),xp:COUNTRY_XP});
-    for(const x of T.vs)if(S.veh[x.id])feed.push({ts:S.veh[x.id].ts,e:x.e,t:x.n,s:'Fahrzeug freigeschaltet · '+fmtD(S.veh[x.id].d),xp:x.xp});
+    for(const c of T.vs){for(const m of c.models)if(S.vm[m.id])feed.push({ts:S.vm[m.id].ts,e:c.e,t:m.n,s:c.n+' · '+fmtD(S.vm[m.id].d),xp:MODEL_XP});if(S.vman[c.id])feed.push({ts:S.vman[c.id].ts,e:c.e,t:c.n,s:'Klasse aktiviert · '+fmtD(S.vman[c.id].d),xp:c.xp})}
     feed.sort((a,b)=>b.ts-a.ts);
     v.innerHTML=`
       <div class="stats">
         ${tile(T.md,T.mt,'Missionen','#ff2e88','missions')}
         ${tile(T.cd,T.ct,'Länder','#ffa53a','coll:countries')}
-        ${tile(T.vd,T.vt,'Fahrzeuge','#22e3ff','coll:veh')}
+        ${tile(T.vd,T.vt,'Fahrzeugklassen · '+nf(T.vmd)+' Modelle','#22e3ff','coll:veh')}
         ${tile(achs(T).filter(a=>a[3]).length,achs(T).length,'Erfolge','#ffd23f','ach')}
       </div>
       <div class="catp" style="margin-top:14px"><span>Spielfortschritt</span><div class="mini"><i style="width:${pct}%;background:var(--sun)"></i></div><b style="color:#fff">${String(pct).replace('.',',')} %</b></div>
@@ -383,17 +475,47 @@ function render(){
         const d=c.codes.filter(x=>S.countries[x]).length;
         h+=`<h2 class="h2 disp">${c.e} ${c.n}</h2><div class="catp"><span>${d}/${c.codes.length}</span><div class="mini"><i style="width:${d/c.codes.length*100}%;background:var(--sun)"></i></div><span>+${COUNTRY_XP} XP je Land</span></div><div class="flags">${codes.map(o=>`<button class="flag${S.countries[o.x]?' on':''}" data-cc="${o.x}"><span>${flag(o.x)}</span>${esc(o.n)}</button>`).join('')}</div>`;
       }
-    }else{
-      for(const [g,ge] of VEH){
-        const list=T.vs.filter(x=>x.g===g),d=list.filter(x=>S.veh[x.id]).length;
-        h+=`<h2 class="h2 disp">${ge} ${g}</h2><div class="catp"><span>${d}/${list.length}</span><div class="mini"><i style="width:${d/list.length*100}%;background:var(--cyan)"></i></div></div><div class="veh">${list.map(x=>`<button class="vt${S.veh[x.id]?' on':''}" data-v="${esc(x.id)}">${S.veh[x.id]?'':'<span class="lk">🔒</span>'}<span class="e">${esc(x.e)}</span><span class="n">${esc(x.n)}</span>${starHTML(x.xp)}</button>`).join('')}</div>`;
+    }else if(!vCat){
+      for(const [g,ge] of VG){
+        const list=T.vs.filter(x=>x.g===g);if(!list.length)continue;const d=list.filter(x=>x.on).length;
+        h+=`<h2 class="h2 disp">${ge} ${g}</h2><div class="catp"><span>${d}/${list.length} Klassen</span><div class="mini"><i style="width:${d/list.length*100}%;background:var(--cyan)"></i></div></div><div class="vcl">${list.map(c=>`<button class="vc${c.on?' on':''}${c.full?' full':''}" data-vc="${esc(c.id)}">${c.full?'<span class="bd">100 %</span>':c.on?'':'<span class="lk">🔒</span>'}<span class="e">${esc(c.e)}</span><span class="n">${esc(c.n)}</span><span class="c">${c.got} / ${c.models.length} Modelle</span><span class="mini"><i style="width:${c.models.length?c.got/c.models.length*100:0}%;background:${c.full?'var(--gold)':'var(--cyan)'}"></i></span></button>`).join('')}</div>`;
       }
-      h+=`<button class="addbtn" id="addV">＋ Eigenes Fahrzeug</button>`;
+      h+=`<button class="addbtn" id="addVC">＋ Eigene Fahrzeugklasse</button><p class="note">Ein Modell abhaken aktiviert die Klasse (+XP). Alle Modelle einer Klasse geben einen dicken Bonus.</p>`;
+    }else{
+      const c=T.vs.find(x=>x.id===vCat);
+      if(!c){vCat=null;return render()}
+      let ms=c.models;
+      if(vF==='got')ms=ms.filter(m=>S.vm[m.id]);if(vF==='open')ms=ms.filter(m=>!S.vm[m.id]);
+      if(vQ){const q=vQ.toLowerCase();ms=ms.filter(m=>m.n.toLowerCase().includes(q))}
+      const groups=[];for(const m of ms){let gr=groups[groups.length-1];if(!gr||gr.b!==m.b)groups.push(gr={b:m.b,l:[]});gr.l.push(m)}
+      const ad=vActDate(c);
+      h+=`<button class="back" data-back="1">‹ Alle Fahrzeuge</button>
+        <div class="vhead${c.on?' on':''}"><span class="e">${esc(c.e)}</span><div><h2 class="disp">${esc(c.n)}</h2><div style="color:var(--mute);font-size:14px">${c.g}</div></div></div>
+        <div class="vstat">
+          <div class="r"><span>Status</span><b class="${c.on?'ok':''}">${c.on?'✔ Aktiviert'+(ad?' am '+fmtD(ad.d):''):'🔒 Hake ein Modell ab'}</b></div>
+          <div class="r"><span>Klasse aktivieren</span><b>+${nf(c.xp)} XP</b></div>
+          <div class="r"><span>Je Modell</span><b>+${MODEL_XP} XP</b></div>
+          <div class="r"><span>Alle ${c.models.length} Modelle</span><b style="color:var(--gold)">+${nf(c.bonus)} XP Bonus</b></div>
+          <div class="mini"><i style="width:${c.models.length?c.got/c.models.length*100:0}%;background:${c.full?'var(--gold)':'var(--cyan)'}"></i></div>
+          <div class="r"><span>${c.got} von ${c.models.length} abgehakt</span><b>${c.models.length?Math.round(c.got/c.models.length*100):0} %</b></div>
+          ${S.vman[c.id]?`<div class="r"><span>Aus deinem alten Spielstand aktiviert</span><button class="pill" style="height:36px;padding:0 14px" id="vUnman">Sperren</button></div>`:''}
+        </div>
+        ${c.models.length>12?`<input class="search" id="vq" placeholder="Modell suchen …" value="${esc(vQ)}">`:''}
+        <div class="seg">${[['all','Alle'],['got','Abgehakt'],['open','Offen']].map(([k,l])=>`<button data-vf="${k}" class="${vF===k?'on':''}">${l}</button>`).join('')}</div>
+        ${groups.length?groups.map(gr=>`${gr.b?`<div class="brand">${esc(gr.b)}</div>`:'<div style="height:6px"></div>'}<div class="mods">${gr.l.map(m=>`<button class="mod${S.vm[m.id]?' on':''}" data-vm="${esc(m.id)}"><i>${S.vm[m.id]?'✓':''}</i>${esc(m.m)}</button>`).join('')}</div>`).join(''):`<div class="empty">${vF==='got'?'Noch kein Modell abgehakt.':'Nichts gefunden.'}</div>`}
+        <button class="addbtn" id="addVM">＋ Eigenes Modell</button>
+        ${c.own?'<button class="addbtn" id="delVC" style="color:#ff7a7a;border-color:#ff7a7a66">Eigene Klasse löschen</button>':''}`;
     }
     v.innerHTML=h;
-    v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{cSeg=b.dataset.s;render()});
+    v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{cSeg=b.dataset.s;vCat=null;render()});
     const q=$('cq');if(q)q.oninput=()=>{cQ=q.value;const p=q.selectionStart;render();const n=$('cq');n.focus();n.setSelectionRange(p,p)};
-    const av=$('addV');if(av)av.onclick=()=>addVehSheet();
+    const g=id=>{const e=$(id);return e};
+    if(g('addVC'))g('addVC').onclick=()=>addVCatSheet();
+    if(g('addVM'))g('addVM').onclick=()=>addModelSheet(vCat);
+    if(g('delVC'))g('delVC').onclick=()=>{S.vcust=S.vcust.filter(x=>x.id!==vCat);for(const m of S.vmods.filter(m=>m.cat===vCat))delete S.vm[m.id];S.vmods=S.vmods.filter(m=>m.cat!==vCat);delete S.vman[vCat];vCat=null;save();render();toast('Klasse gelöscht')};
+    if(g('vUnman'))g('vUnman').onclick=()=>{delete S.vman[vCat];save();render();toast('Aktivierung entfernt')};
+    v.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{vF=b.dataset.vf;render()});
+    const vq=$('vq');if(vq)vq.oninput=()=>{vQ=vq.value;const p=vq.selectionStart;render();const n=$('vq');n.focus();n.setSelectionRange(p,p)};
   }
   if(tab==='ach'){
     const A=achs(T);
@@ -450,26 +572,39 @@ function addMissionSheet(){
   $('aOk').onclick=()=>{const t=$('aT').value.trim();if(!t){$('aT').focus();return}
     S.custom.push({id:'own:'+Date.now().toString(36),cat:$('aC').value,t,xp:getXp()});save();closeSheet();mFilter='open';render();toast('Neue Mission: <b>'+esc(t)+'</b>')};
 }
-function addVehSheet(){
-  openSheet(`<h3 class="disp">Eigenes Fahrzeug</h3>
-    <label class="fld"><span>Name</span><input id="vN" placeholder="z. B. Amphibienfahrzeug" maxlength="40"></label>
-    <label class="fld"><span>Emoji</span><input id="vE" placeholder="🚗" maxlength="4"></label>
-    <label class="fld"><span>Bereich</span><select id="vG">${VEH.map(([g,e])=>`<option>${g}</option>`).join('')}</select></label>
-    <div class="fld"><span>Seltenheit</span>${xpPicker(250)}</div>
-    <div class="btns"><button class="big" id="vOk">Hinzufügen</button></div>`);
+function addVCatSheet(){
+  openSheet(`<h3 class="disp">Eigene Fahrzeugklasse</h3>
+    <label class="fld"><span>Name</span><input id="vN" placeholder="z. B. Feuerwehrfahrzeuge" maxlength="40"></label>
+    <label class="fld"><span>Emoji</span><input id="vE" placeholder="🚒" maxlength="4"></label>
+    <label class="fld"><span>Bereich</span><select id="vG">${VG.map(([g])=>`<option>${g}</option>`).join('')}</select></label>
+    <div class="fld"><span>XP fürs Aktivieren</span>${xpPicker(250)}</div>
+    <div class="btns"><button class="big" id="vOk">Klasse anlegen</button></div>`);
   const getXp=bindXp();
   $('vOk').onclick=()=>{const n=$('vN').value.trim();if(!n){$('vN').focus();return}
-    S.customVeh.push({id:'ov:'+Date.now().toString(36),n,e:$('vE').value.trim()||'⭐',g:$('vG').value,xp:getXp()});save();closeSheet();render();toast('Neues Fahrzeug: <b>'+esc(n)+'</b>')};
+    const id='oc:'+Date.now().toString(36);S.vcust.push({id,n,e:$('vE').value.trim()||'⭐',g:$('vG').value,xp:getXp()});save();closeSheet();vCat=id;vF='all';vQ='';render();scrollToView();toast('Neue Klasse: <b>'+esc(n)+'</b>')};
 }
-function vehSheet(id){
-  const x=allVeh().find(v=>v.id===id),d=S.veh[id];
-  openSheet(`<div class="meta"><span>${x.g}</span>${starHTML(x.xp)}<b style="color:var(--gold)">+${nf(x.xp)} XP</b></div>
-    <h3 class="disp">${esc(x.e)} ${esc(x.n)}</h3>
-    <p style="color:var(--mute);margin:6px 0 0">Freigeschaltet am ${fmtD(d.d)}</p>
-    <div class="btns"><button class="big ghost" id="vLock">Wieder sperren</button>${x.own?'<button class="big ghost" id="vDel" style="color:#ff7a7a">Fahrzeug löschen</button>':''}</div>`);
-  $('vLock').onclick=()=>{delete S.veh[id];save();closeSheet();render()};
-  if(x.own)$('vDel').onclick=()=>{S.customVeh=S.customVeh.filter(v=>v.id!==id);delete S.veh[id];save();closeSheet();render()};
+function addModelSheet(cat){
+  const c=allVCats().find(x=>x.id===cat);if(!c)return;
+  openSheet(`<div class="meta"><span>${esc(c.e)} ${esc(c.n)}</span></div><h3 class="disp">Eigenes Modell</h3>
+    <label class="fld"><span>Modell</span><input id="mN" placeholder="z. B. VW Golf 2 GTI" maxlength="50"></label>
+    <div class="btns"><button class="big" id="mOk">Hinzufügen und abhaken</button><button class="big ghost" id="mAdd">Nur hinzufügen</button></div>`);
+  const add=tick=>{const n=$('mN').value.trim();if(!n){$('mN').focus();return}
+    const id='om:'+Date.now().toString(36);S.vmods.push({id,cat,n});save();closeSheet();
+    if(tick)toggleModel(id);else{render();toast('Modell hinzugefügt')}};
+  $('mOk').onclick=()=>add(true);$('mAdd').onclick=()=>add(false);
 }
+function toggleModel(id){
+  const cats=allVCats(),c=cats.find(x=>x.models.some(m=>m.id===id));if(!c)return;
+  const m=c.models.find(x=>x.id===id);
+  if(S.vm[id]){delete S.vm[id];save();render();toast(esc(m.m)+' entfernt');return}
+  const before=levelOf(totals().xp),wasOn=c.on,wasFull=c.full;
+  S.vm[id]={d:today(),ts:Date.now()};save();render();
+  const c2=allVCats().find(x=>x.id===c.id);
+  if(c2.full&&!wasFull)celebrate('Klasse komplett','+'+nf(c2.bonus+MODEL_XP)+' XP Bonus',before);
+  else if(!wasOn)celebrate('Freigeschaltet',c.n+' +'+nf(c.xp+MODEL_XP)+' XP',before);
+  else{const L=levelOf(totals().xp);if(L>before)celebrate('Level up',m.n,before);else toast('✓ '+esc(m.m)+' <b>+'+MODEL_XP+' XP</b>')}
+}
+function scrollToView(){const v=$('view');const y=v.getBoundingClientRect().top+window.scrollY-10-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||0);window.scrollTo({top:Math.max(0,y)})}
 function countrySheet(c){
   openSheet(`<h3 class="disp">${flag(c)} ${esc(cName(c))}</h3>
     <p style="color:var(--mute);margin:6px 0 0">Besucht am ${fmtD(S.countries[c].d)}</p>
@@ -511,16 +646,16 @@ function celebrate(title,sub,beforeL){
 
 /* ================= EVENTS ================= */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-m],[data-cc],[data-v],[data-go],[data-t]');if(!t)return;
+  const t=e.target.closest('[data-m],[data-cc],[data-vc],[data-vm],[data-back],[data-go],[data-t]');if(!t)return;
   if(t.dataset.t){go(t.dataset.t);return}
-  if(t.dataset.go){const[a,b]=t.dataset.go.split(':');if(b)cSeg=b;if(a==='missions'){mCat='all';mFilter='open'}go(a);return}
+  if(t.dataset.go){const[a,b]=t.dataset.go.split(':');if(b){cSeg=b;vCat=null}if(a==='missions'){mCat='all';mFilter='open'}go(a);return}
   if(t.dataset.m){missionSheet(t.dataset.m);return}
   if(t.dataset.cc){const c=t.dataset.cc;if(S.countries[c]){countrySheet(c);return}
     const before=levelOf(totals().xp);S.countries[c]={d:today(),ts:Date.now()};save();render();
     const L=levelOf(totals().xp);if(L>before)celebrate('Neues Land',flag(c)+' +'+COUNTRY_XP+' XP',before);else toast(flag(c)+' '+esc(cName(c))+' <b>+'+COUNTRY_XP+' XP</b>');return}
-  if(t.dataset.v){const id=t.dataset.v;if(S.veh[id]){vehSheet(id);return}
-    const x=allVeh().find(v=>v.id===id);const before=levelOf(totals().xp);S.veh[id]={d:today(),ts:Date.now()};save();render();
-    celebrate('Freigeschaltet',x.n+' +'+nf(x.xp)+' XP',before);return}
+  if(t.dataset.vc){vCat=t.dataset.vc;vF='all';vQ='';render();scrollToView();return}
+  if(t.dataset.vm){toggleModel(t.dataset.vm);return}
+  if(t.dataset.back){vCat=null;render();scrollToView();return}
 });
 render();
 }
