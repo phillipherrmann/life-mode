@@ -4,7 +4,8 @@ Dein Leben als Open-World-Spiel: Erledige Missionen aus 12 Kategorien, sammle be
 
 - 162 Missionen mit 1–5 Sternen (50–2.000 XP), eigene Missionen möglich
 - 197 Länder nach Kontinenten (je 200 XP)
-- 32 Fahrzeugklassen mit über 1.600 Modellen (Autos, Motorräder, Züge, Flugzeuge, Schiffe …): ein Modell aktiviert die Klasse, alle Modelle geben einen Bonus
+- 57 Fahrzeugklassen zum Freischalten (Auto, Motorrad, Helikopter, Kamel …)
+- Traumfahrzeuge: 336 besondere Autos und Motorräder (Hypercars, Supersportler, Tesla, Klassiker …), jedes einzeln mit XP
 - 20 Erfolge, Ränge vom Neuling bis zur Ikone
 - Spielstand bleibt lokal auf dem Gerät; Sichern/Laden über die Einstellungen
 
