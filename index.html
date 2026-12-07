@@ -110,6 +110,16 @@ input:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cyan)}
 .search{width:100%;height:48px;border-radius:999px;border:1px solid var(--line);background:#ffffff0d;padding:0 20px;margin-top:6px}
 .big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:58px;border-radius:999px;background:var(--sun);font-weight:800;font-size:17px;box-shadow:0 6px 24px #ff2e8855}
 .big.ghost{background:#ffffff14;box-shadow:none}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hrow .h2{flex:1}
+.plus{flex:none;height:44px;padding:0 18px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff30;font-weight:750;font-size:15px;color:#fff;white-space:nowrap}
+.starf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 14px}
+.starf button{height:52px;border-radius:999px;background:#ffffff0f;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-size:12px;font-weight:700;color:var(--mute)}
+.starf b{color:var(--gold);font-size:10px;letter-spacing:-1px}
+.starf span{font-size:11px;font-weight:600;opacity:.8}
+.starf button.on{background:var(--gold);border-color:var(--gold);color:#2a1600}.starf button.on b{color:#2a1600}
+.flag small{font-size:11px;font-weight:800;color:var(--gold);opacity:.75}
+.flag.on small{opacity:1}
 .empty{color:var(--mute);text-align:center;padding:26px 10px;font-size:15px}
 .catp{display:flex;align-items:center;gap:10px;margin:6px 0 12px;color:var(--mute);font-size:14px}
 .catp .mini{flex:1;margin:0}
@@ -246,8 +256,13 @@ const CONT=[
 ['Südamerika','🦜','AR BO BR CL CO EC GY PY PE SR UY VE'],
 ['Ozeanien','🏝️','AU FJ KI MH FM NR NZ PW PG WS SB TO TV VU']
 ].map(([n,e,s])=>({n,e,codes:s.split(' ')}));
-const RANKS=[[1,'Neuling'],[3,'Straßen-Rookie'],[5,'Abenteurer'],[8,'Entdecker'],[12,'Weltenbummler'],[16,'Profi'],[20,'Boss'],[25,'Legende'],[30,'Ikone']];
-const COUNTRY_XP=200;
+const RANKS=[[1,'Neuling'],[3,'Straßen-Rookie'],[5,'Abenteurer'],[8,'Entdecker'],[12,'Weltenbummler'],[16,'Profi'],[20,'Boss'],[25,'Legende'],[30,'Ikone'],[35,'Mythos'],[40,'Halbgott'],[50,'Unsterblich']];
+/* Länder-XP: je nach Entfernung und Aufwand (von Süddeutschland aus) */
+const CXP_CONT={Europa:150,Asien:400,Afrika:400,Nordamerika:400,'Südamerika':500,Ozeanien:750};
+const CXP_SET={50:'DE AT CH CZ LI',100:'FR NL BE LU DK PL IT SI HU SK HR SM VA MC',250:'IS TR MA TN EG',300:'RU BY UA GE AM AZ IL JO LB PS AE QA BH OM KW SA DZ CV',500:'KH LA MM NP BD BT MN TW BN TL IR IQ PK HT GT HN NI SV BZ',600:'AU NZ FJ GY SR VE',750:'TM CF TD NE ML BF CD SD PG GQ GA CG',1000:'SY YE AF LY SO SS ER KI MH FM NR PW TV SB VU TO WS',1500:'KP'};
+const CXP={};for(const c of CONT)for(const x of c.codes)CXP[x]=CXP_CONT[c.n];
+for(const k in CXP_SET)for(const x of CXP_SET[k].split(' '))CXP[x]=+k;
+const cxp=c=>CXP[c]||200;
 const slug=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 let dn=null;try{dn=new Intl.DisplayNames(['de'],{type:'region'})}catch(e){}
 const cName=c=>{try{return dn?dn.of(c):c}catch(e){return c}};
@@ -350,13 +365,13 @@ function totals(){
   let xp=0,md=0;for(const m of ms)if(S.done[m.id]){xp+=m.xp;md++}
   let vd=0;for(const v of vs)if(S.veh[v.id]){xp+=v.xp;vd++}
   let spd=0;for(const x of sps)if(S.sp[x.id]){xp+=x.xp;spd++}
-  const cd=Object.keys(S.countries).length;xp+=cd*COUNTRY_XP;
+  const cd=Object.keys(S.countries).length;for(const c in S.countries)xp+=cxp(c);
   const allC=CONT.reduce((a,c)=>a+c.codes.length,0);
   return{xp,md,mt:ms.length,vd,vt:vs.length,spd,spt:sps.length,cd,ct:allC,ms,vs,sps};
 }
 const need=L=>100*L*(L-1);
 function levelOf(xp){let L=1;while(need(L+1)<=xp)L++;return L}
-const rankOf=L=>{let r=RANKS[0][1];for(const [l,n] of RANKS)if(L>=l)r=n;return r};
+const rankOf=L=>{let r=RANKS[0][1];for(const [l,n] of RANKS)if(L>=l)r=n;if(L>=60)r+=' ★'+(Math.floor((L-50)/10)+1);return r};
 
 /* ================= ERFOLGE ================= */
 function achs(T){
@@ -396,7 +411,7 @@ function achs(T){
 
 /* ================= UI ================= */
 const $=id=>document.getElementById(id);
-let tab='home',mCat='all',mFilter='open',mQ='',cSeg='countries',cQ='',vCat=null,vF='all',vQ='',spG='all';
+let tab='home',mStar=0,mCat='all',mFilter='open',mQ='',cSeg='countries',cQ='',vCat=null,vF='all',vQ='',spG='all';
 try{const t=localStorage.getItem(KEY+':tab');if(t)tab=t}catch(e){}
 
 function hero(T){
@@ -426,7 +441,7 @@ function render(){
     const pm=picks.map(id=>T.ms.find(m=>m.id===id)).filter(Boolean);
     const feed=[];
     for(const m of T.ms)if(S.done[m.id])feed.push({ts:S.done[m.id].ts,e:catOf(m.cat).e,t:m.t,s:'Mission · '+fmtD(S.done[m.id].d),xp:m.xp});
-    for(const c in S.countries)feed.push({ts:S.countries[c].ts,e:flag(c),t:cName(c),s:'Land besucht · '+fmtD(S.countries[c].d),xp:COUNTRY_XP});
+    for(const c in S.countries)feed.push({ts:S.countries[c].ts,e:flag(c),t:cName(c),s:'Land besucht · '+fmtD(S.countries[c].d),xp:cxp(c)});
     for(const x of T.vs)if(S.veh[x.id])feed.push({ts:S.veh[x.id].ts,e:x.e,t:x.n,s:'Fahrzeug freigeschaltet · '+fmtD(S.veh[x.id].d),xp:x.xp});
     for(const x of T.sps)if(S.sp[x.id])feed.push({ts:S.sp[x.id].ts,e:'🌟',t:x.n,s:'Traumfahrzeug · '+fmtD(S.sp[x.id].d),xp:x.xp});
     feed.sort((a,b)=>b.ts-a.ts);
@@ -439,7 +454,7 @@ function render(){
       </div>
       <div class="catp" style="margin-top:14px"><span>Spielfortschritt</span><div class="mini"><i style="width:${pct}%;background:var(--sun)"></i></div><b style="color:#fff">${String(pct).replace('.',',')} %</b></div>
       <h2 class="h2 disp">Nächste <em>Missionen</em></h2>
-      <div class="card">${pm.length?pm.map(missionRow).join(''):'<div class="empty">Alles erledigt. Du bist eine Legende.</div>'}</div>
+      <div class="card">${pm.length?pm.map(missionRow).join(''):'<div class="empty">Alles erledigt – Respekt! Leg unter Missionen einfach neue an, das Spiel geht weiter.</div>'}</div>
       <button class="addbtn" id="reroll">🎲 Neue Vorschläge</button>
       <h2 class="h2 disp">Letzte <em>Erfolge</em></h2>
       <div class="card feed">${feed.length?feed.slice(0,8).map(f=>`<div class="row"><span class="ic">${f.e}</span><span class="tx"><span class="t">${esc(f.t)}</span><span class="s">${esc(f.s)}</span></span><span class="xp">+${nf(f.xp)}</span></div>`).join(''):'<div class="empty">Noch nichts erledigt. Tipp auf eine Mission und hol dir deine ersten XP.</div>'}</div>`;
@@ -451,19 +466,23 @@ function render(){
     if(mFilter==='open')list=list.filter(m=>!S.done[m.id]);
     if(mFilter==='done')list=list.filter(m=>S.done[m.id]);
     if(mQ)list=list.filter(m=>m.t.toLowerCase().includes(mQ.toLowerCase()));
+    const sc=[0,0,0,0,0,0];for(const m of list)sc[starsOf(m.xp)]++;
+    if(mStar)list=list.filter(m=>starsOf(m.xp)===mStar);
     const c=mCat==='all'?null:catOf(mCat);
     v.innerHTML=`
-      <h2 class="h2 disp">${c?c.e+' '+esc(c.n):'Alle <em>Missionen</em>'}</h2>
+      <div class="hrow"><h2 class="h2 disp">${c?c.e+' '+esc(c.n):'Alle <em>Missionen</em>'}</h2><button class="plus" id="addM2">＋ Eigene</button></div>
       <div class="chips"><button class="pill${mCat==='all'?' on':''}" data-c="all">Alle</button>${CATS.map(k=>`<button class="pill${mCat===k.id?' on':''}" data-c="${k.id}">${k.e} ${k.n}</button>`).join('')}</div>
       <div class="catp"><span>${dn2}/${tot}</span><div class="mini"><i style="width:${tot?dn2/tot*100:0}%;background:${c?c.c:'var(--pink)'}"></i></div><span>${tot?Math.round(dn2/tot*100):0} %</span></div>
       <input class="search" id="mq" placeholder="Mission suchen …" value="${esc(mQ)}">
       <div class="seg">${[['open','Offen'],['done','Erledigt'],['all','Alle']].map(([k,l])=>`<button data-f="${k}" class="${mFilter===k?'on':''}">${l}</button>`).join('')}</div>
-      <div class="card">${list.length?list.map(missionRow).join(''):`<div class="empty">${mFilter==='done'?'Hier ist noch nichts erledigt.':'Keine offenen Missionen gefunden.'}</div>`}</div>
+      <div class="starf">${[0,1,2,3,4,5].map(s=>`<button data-st="${s}" class="${mStar===s?'on':''}">${s?'<b>'+'★'.repeat(s)+'</b>':'Alle'}<span>${s?sc[s]:sc.reduce((a,b)=>a+b,0)}</span></button>`).join('')}</div>
+      <div class="card">${list.length?list.map(missionRow).join(''):`<div class="empty">${mFilter==='done'?'Hier ist noch nichts erledigt.':'Keine offenen Missionen mehr hier. Leg dir einfach neue an!'}</div>`}</div>
       <button class="addbtn" id="addM">＋ Eigene Mission</button>`;
     v.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{mCat=b.dataset.c;render()});
     v.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{mFilter=b.dataset.f;render()});
     const q=$('mq');q.oninput=()=>{mQ=q.value;const p=q.selectionStart;render();const n=$('mq');n.focus();n.setSelectionRange(p,p)};
-    $('addM').onclick=()=>addMissionSheet();
+    $('addM').onclick=$('addM2').onclick=()=>addMissionSheet();
+    v.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{mStar=+b.dataset.st;render()});
     const on=v.querySelector('.pill.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
   }
   if(tab==='coll'){
@@ -475,10 +494,11 @@ function render(){
         if(cQ)codes=codes.filter(o=>o.n.toLowerCase().includes(cQ.toLowerCase()));
         if(!codes.length)continue;
         const d=c.codes.filter(x=>S.countries[x]).length;
-        h+=`<h2 class="h2 disp">${c.e} ${c.n}</h2><div class="catp"><span>${d}/${c.codes.length}</span><div class="mini"><i style="width:${d/c.codes.length*100}%;background:var(--sun)"></i></div><span>+${COUNTRY_XP} XP je Land</span></div><div class="flags">${codes.map(o=>`<button class="flag${S.countries[o.x]?' on':''}" data-cc="${o.x}"><span>${flag(o.x)}</span>${esc(o.n)}</button>`).join('')}</div>`;
+        h+=`<h2 class="h2 disp">${c.e} ${c.n}</h2><div class="catp"><span>${d}/${c.codes.length}</span><div class="mini"><i style="width:${d/c.codes.length*100}%;background:var(--sun)"></i></div><span>XP je nach Entfernung</span></div><div class="flags">${codes.map(o=>`<button class="flag${S.countries[o.x]?' on':''}" data-cc="${o.x}"><span>${flag(o.x)}</span>${esc(o.n)}<small>+${nf(cxp(o.x))}</small></button>`).join('')}</div>`;
       }
     }else if(!vCat){
       h+=`<button class="dream" data-vc="sp"><span class="e">🌟</span><span class="tx"><span class="t disp">Traumfahrzeuge</span><span class="s">${T.spd} / ${T.spt} gefahren · Supersportler, Tesla, Klassiker, Motorrad-Legenden …</span><span class="mini"><i style="width:${T.spd/T.spt*100}%;background:var(--gold)"></i></span></span><span class="go">›</span></button>`;
+      h+=`<div class="hrow" style="margin-top:6px"><span></span><button class="plus" id="addV2">＋ Eigenes Fahrzeug</button></div>`;
       for(const [g,ge] of VEH){
         const list=T.vs.filter(x=>x.g===g),d=list.filter(x=>S.veh[x.id]).length;
         h+=`<h2 class="h2 disp">${ge} ${g}</h2><div class="catp"><span>${d}/${list.length}</span><div class="mini"><i style="width:${d/list.length*100}%;background:var(--cyan)"></i></div></div><div class="veh">${list.map(x=>`<button class="vt${S.veh[x.id]?' on':''}" data-v="${esc(x.id)}">${S.veh[x.id]?'':'<span class="lk">🔒</span>'}<span class="e">${esc(x.e)}</span><span class="n">${esc(x.n)}</span>${starHTML(x.xp)}</button>`).join('')}</div>`;
@@ -495,6 +515,7 @@ function render(){
       h+=`<button class="back" data-back="1">‹ Alle Fahrzeuge</button>
         <div class="vhead on"><span class="e">🌟</span><div><h2 class="disp">Traumfahrzeuge</h2><div style="color:var(--mute);font-size:14px">${T.spd} von ${T.spt} gefahren · jedes einzeln mit XP</div></div></div>
         <div class="chips" style="margin-top:12px"><button class="pill${spG==='all'?' on':''}" data-spg="all">Alle</button>${gl.map(g=>{const all=T.sps.filter(x=>x.g===g.id);return `<button class="pill${spG===g.id?' on':''}" data-spg="${g.id}">${g.e} ${g.n} <span style="opacity:.7">${all.filter(x=>S.sp[x.id]).length}/${all.length}</span></button>`}).join('')}</div>
+        <button class="plus" id="addSP2" style="margin-top:8px">＋ Eigenes Traumfahrzeug</button>
         <input class="search" id="vq" placeholder="z. B. Porsche, Tesla, Ferrari …" value="${esc(vQ)}">
         <div class="seg">${[['all','Alle'],['got','Gefahren'],['open','Offen']].map(([k,l])=>`<button data-vf="${k}" class="${vF===k?'on':''}">${l}</button>`).join('')}</div>
         ${sec.length?sec.map(s=>{let o='';if(spG==='all'&&s.g!==lastG){lastG=s.g;const g=gl.find(x=>x.id===s.g);o+=`<h2 class="h2 disp" style="margin-top:22px">${g?g.e+' '+esc(g.n):''}</h2>`}
@@ -504,8 +525,8 @@ function render(){
     v.innerHTML=h;
     v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{cSeg=b.dataset.s;vCat=null;render()});
     const q=$('cq');if(q)q.oninput=()=>{cQ=q.value;const p=q.selectionStart;render();const n=$('cq');n.focus();n.setSelectionRange(p,p)};
-    const av=$('addV');if(av)av.onclick=()=>addVehSheet();
-    const as=$('addSP');if(as)as.onclick=()=>addSpSheet();
+    for(const id of ['addV','addV2'])if($(id))$(id).onclick=()=>addVehSheet();
+    for(const id of ['addSP','addSP2'])if($(id))$(id).onclick=()=>addSpSheet();
     v.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>{vF=b.dataset.vf;render()});
     v.querySelectorAll('[data-spg]').forEach(b=>b.onclick=()=>{spG=b.dataset.spg;render()});
     const pc=v.querySelector('.pill.on');if(pc&&vCat)pc.scrollIntoView({inline:'center',block:'nearest'});
@@ -518,8 +539,8 @@ function render(){
       <h2 class="h2 disp">Kategorien</h2>
       <div class="card">${CATS.map(c=>{const l=T.ms.filter(m=>m.cat===c.id),d=l.filter(m=>S.done[m.id]).length;return `<button class="row" data-gc="${c.id}"><span class="ic" style="background:${c.c}22">${c.e}</span><span class="tx"><span class="t">${c.n}</span><span class="mini" style="display:block"><i style="width:${d/l.length*100}%;background:${c.c}"></i></span></span><span class="xp" style="color:#fff">${d}/${l.length}</span></button>`}).join('')}</div>
       <h2 class="h2 disp">Ränge</h2>
-      <div class="card">${RANKS.map(([l,n])=>{const L=levelOf(T.xp);return `<div class="row${L>=l?'':' '}" style="opacity:${L>=l?1:.45}"><span class="ic">${L>=l?'🏆':'🔒'}</span><span class="tx"><span class="t">${n}</span><span class="s">ab Level ${l} · ${nf(need(l))} XP</span></span></div>`}).join('')}</div>
-      <p class="note">Missionen geben 50 bis 2.000 XP je nach Sternen, jedes Land ${COUNTRY_XP} XP.</p>`;
+      <div class="card">${RANKS.concat([[60,'Unsterblich ★2'],[70,'Unsterblich ★3']]).map(([l,n])=>{const L=levelOf(T.xp);return `<div class="row${L>=l?'':' '}" style="opacity:${L>=l?1:.45}"><span class="ic">${L>=l?'🏆':'🔒'}</span><span class="tx"><span class="t">${n}</span><span class="s">ab Level ${l} · ${nf(need(l))} XP</span></span></div>`}).join('')}</div>
+      <p class="note">Die Level gehen unendlich weiter, alle 10 Level ab 50 kommt ein Stern dazu. Missionen geben 50 bis 2.000 XP, Länder 50 bis 1.500 XP je nach Entfernung.</p>`;
     v.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{mCat=b.dataset.gc;mFilter='all';go('missions')});
   }
 }
@@ -616,7 +637,7 @@ function toggleSp(id){
 function scrollToView(){const v=$('view');const y=v.getBoundingClientRect().top+window.scrollY-10-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||0);window.scrollTo({top:Math.max(0,y)})}
 function countrySheet(c){
   openSheet(`<h3 class="disp">${flag(c)} ${esc(cName(c))}</h3>
-    <p style="color:var(--mute);margin:6px 0 0">Besucht am ${fmtD(S.countries[c].d)}</p>
+    <p style="color:var(--mute);margin:6px 0 0">Besucht am ${fmtD(S.countries[c].d)} · +${nf(cxp(c))} XP</p>
     <div class="btns"><button class="big ghost" id="cUn">Als nicht besucht markieren</button></div>`);
   $('cUn').onclick=()=>{delete S.countries[c];save();closeSheet();render()};
 }
@@ -661,7 +682,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.m){missionSheet(t.dataset.m);return}
   if(t.dataset.cc){const c=t.dataset.cc;if(S.countries[c]){countrySheet(c);return}
     const before=levelOf(totals().xp);S.countries[c]={d:today(),ts:Date.now()};save();render();
-    const L=levelOf(totals().xp);if(L>before)celebrate('Neues Land',flag(c)+' +'+COUNTRY_XP+' XP',before);else toast(flag(c)+' '+esc(cName(c))+' <b>+'+COUNTRY_XP+' XP</b>');return}
+    const L=levelOf(totals().xp),x=cxp(c);if(L>before||x>=500)celebrate(x>=1000?'Legendäres Land':'Neues Land',flag(c)+' '+cName(c)+' +'+nf(x)+' XP',before);else toast(flag(c)+' '+esc(cName(c))+' <b>+'+nf(x)+' XP</b>');return}
   if(t.dataset.vc){vCat='sp';vF='all';vQ='';spG='all';render();scrollToView();return}
   if(t.dataset.sp){toggleSp(t.dataset.sp);return}
   if(t.dataset.v){const id=t.dataset.v;if(S.veh[id]){vehSheet(id);return}
